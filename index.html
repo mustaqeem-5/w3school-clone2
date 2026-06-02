@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W3Schools Online Web Tutorials</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="src/output.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Freckle+Face&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: #282A35;
+            margin: 0;
+            padding: 0;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .dot { height: 12px; width: 12px; background-color: #bbb; border-radius: 50%; display: inline-block; margin-right: 6px; }
+        .dot-red { background-color: #ED594A; }
+        .dot-yellow { background-color: #FDD800; }
+        .dot-green { background-color: #5AC05A; }
+        .freckle-font { font-family: 'Freckle Face', cursive; }
+
+        /* ── RESPONSIVE FIXES ── */
+
+        /* 1. Profile/Login grid: fixed columns → fluid on mobile */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 200px 1fr 200px;
+            }
+        }
+        .profile-course-full {
+            grid-column: 1 / -1;
+        }
+
+        /* 2. Workspace cards wrap on small screens */
+        .workspace-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        @media (min-width: 640px) {
+            .workspace-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 900px) {
+            .workspace-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        /* 3. Spaces editor: file panel + code panel stack on mobile */
+        .spaces-editor-inner {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .spaces-editor-inner { flex-direction: row; }
+        }
+        .spaces-file-panel {
+            display: none;
+        }
+        @media (min-width: 768px) {
+            .spaces-file-panel {
+                display: block;
+                width: 25%;
+                border-right: 1px solid #e2e8f0;
+            }
+        }
+        .spaces-code-panel {
+            width: 100%;
+            border-right: 1px solid #e2e8f0;
+        }
+        @media (min-width: 768px) {
+            .spaces-code-panel { width: 40%; }
+        }
+        .spaces-preview-panel {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .spaces-preview-panel {
+                display: flex;
+                flex-direction: column;
+                width: 100%;
+            }
+        }
+        @media (min-width: 768px) {
+            .spaces-preview-panel { width: 40%; }
+        }
+
+        /* 4. Teachers section */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+        @media (min-width: 1024px) {
+            .teachers-grid { grid-template-columns: 1fr 1fr; }
+        }
+        /* Floating badges: hide on very small screens to avoid overlap */
+        .teacher-badge {
+            display: none;
+        }
+        @media (min-width: 480px) {
+            .teacher-badge { display: flex; }
+        }
+
+        /* 5. Templates 3-card layout */
+        .templates-showcase {
+            position: relative;
+            width: 100%;
+            max-width: 56rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .template-side {
+            display: none;
+        }
+        @media (min-width: 640px) {
+            .template-side {
+                display: block;
+                position: absolute;
+                width: 40%;
+                height: 80%;
+            }
+            .template-side-left { left: 0; }
+            .template-side-right { right: 0; }
+        }
+        .template-center {
+            width: 75%;
+            height: 95%;
+            position: relative;
+            z-index: 30;
+        }
+        @media (min-width: 640px) {
+            .template-center { width: 42%; }
+        }
+
+        /* 6. Certifications section text overflow */
+        .cert-section {
+            overflow: hidden;
+        }
+        .cert-heading {
+            font-size: clamp(2rem, 6vw, 3.75rem);
+            word-break: break-word;
+        }
+
+        /* 7. Browse Templates / Learn How To buttons — full width on mobile */
+        .full-btn-mobile {
+            width: 100%; 
+            max-width: 400px;
+        }
+
+        /* 8. Exercises grid equal height */
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 56rem;
+        }
+        @media (min-width: 640px) {
+            .exercises-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* 9. Footer social links wrap */
+        .footer-social {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 10. Code editor panels on mobile */
+        .editor-panels {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            height: auto;
+        }
+        @media (min-width: 768px) {
+            .editor-panels {
+                flex-direction: row;
+                height: 400px;
+            }
+        }
+        .editor-panel-left, .editor-panel-right {
+            width: 100%;
+            height: 200px;
+        }
+        @media (min-width: 768px) {
+            .editor-panel-left, .editor-panel-right {
+                width: 50%;
+                height: 100%;
+            }
+        }
+
+        /* 11. Plus user & teacher feature lists — center on all screens */
+        .feature-list {
+            width: 100%;
+            max-width: 24rem;
+            margin: 0 auto;
+        }
+
+        /* 12. Spaces editor height fix on mobile */
+        .spaces-editor-box {
+            height: 360px;
+        }
+        @media (min-width: 768px) {
+            .spaces-editor-box { height: 480px; }
+        }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen">
+    <!-- Header -->
+    <div class="sticky top-0 z-50">
+        <!-- Top Navigation -->
+        <nav class="flex items-center justify-between px-4 bg-[#1D2A35] text-white h-[60px] sticky top-0 z-50">
+            <div class="flex items-center h-full">
+                <img src="image.png" class="w-12 cursor-pointer">
+                <div class="hidden lg:flex h-full">
+                    <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] transition-colors">Tutorials <i class="fa-solid fa-caret-down ml-2 text-xs"></i></a>
+                    <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] transition-colors">References <i class="fa-solid fa-caret-down ml-2 text-xs"></i></a>
+                    <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] transition-colors">Exercises <i class="fa-solid fa-caret-down ml-2 text-xs"></i></a>
+                    <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] transition-colors">Certificates <i class="fa-solid fa-caret-down ml-2 text-xs"></i></a>
+                </div>
+                <div class="hidden md:flex items-center ml-4">
+                    <div class="relative">
+                        <input type="text" placeholder="Search..." class="rounded-full py-1.5 pl-4 pr-8 text-black text-sm w-48 focus:outline-none bg-white">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500"></i>
+                    </div>
+                    <button class="ml-4 text-white hover:text-gray-300">
+                        <i class="fa-solid fa-ellipsis-vertical text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="hidden lg:flex h-full items-center">
+                <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] h-full transition-colors">Bootcamps</a>
+                <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] h-full transition-colors">Spaces</a>
+                <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] h-full transition-colors">Teachers</a>
+                <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] h-full transition-colors">Upgrade</a>
+                <a href="#" class="flex items-center px-4 hover:bg-gray-800 text-[15px] h-full transition-colors">Get Certified</a>
+                <div class="flex items-center pl-4 h-full">
+                    <a href="#" class="bg-[#04AA6D] hover:bg-[#059862] text-white px-6 py-2 rounded-full font-bold text-[15px] transition-colors">Sign In</a>
+                </div>
+            </div>
+            <!-- Mobile Menu Button -->
+            <div class="lg:hidden flex items-center gap-3">
+                <div class="relative md:hidden">
+                    <input type="text" placeholder="Search..." class="rounded-full py-1.5 pl-3 pr-7 text-black text-sm w-32 focus:outline-none bg-white">
+                    <i class="fa-solid fa-magnifying-glass absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-500 text-xs"></i>
+                </div>
+                <button id="mobileMenuBtn" class="text-white hover:text-gray-300">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#1e2130] text-white flex-col z-40 border-t border-gray-700">
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Tutorials</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">References</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Exercises</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Certificates</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Bootcamps</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Spaces</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Teachers</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Upgrade</a>
+            <a href="#" class="px-6 py-3 hover:bg-gray-800 text-[15px] border-b border-gray-700/50">Get Certified</a>
+            <div class="px-6 py-4">
+                <a href="#" class="bg-[#04AA6D] hover:bg-[#059862] text-white px-6 py-2 rounded-full font-bold text-[15px] transition-colors block text-center">Sign In</a>
+            </div>
+        </div>
+
+        <!-- Sub Navigation -->
+        <div class="w-full bg-[#0D1721] text-white h-12 flex items-center relative z-40 border-b border-neutral-800 select-none">
+            <div class="flex items-center w-full h-full overflow-x-auto overflow-y-hidden scroll-smooth no-scrollbar" id="subNavbar">
+                <style>
+                    .no-scrollbar::-webkit-scrollbar {
+                        display: none; /* Chrome, Safari, Opera */
+                    }
+                    .no-scrollbar {
+                        -ms-overflow-style: none;  /* IE and Edge */
+                        scrollbar-width: none;  /* Firefox */
+                    }
+                </style>
+                <div class="flex h-full items-center font-sans">
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">HTML</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">CSS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">JAVASCRIPT</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">SQL</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">PYTHON</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">JAVA</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">PHP</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">HOW TO</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">W3.CSS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">C</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">C++</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">C#</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">BOOTSTRAP</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">REACT</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">MYSQL</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">JQUERY</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">EXCEL</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">XML</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">DJANGO</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">NUMPY</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">PANDAS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">NODE.JS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">DSA</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">TYPESCRIPT</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">ANGULAR</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">ANGULARJS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">GIT</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">POSTGRESQL</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">MONGODB</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">ASP</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">AI</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">R</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">GO</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">KOTLIN</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">SWIFT</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">C#</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">SASS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">VUE</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">MYSQL</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">GEN AI</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">SCIPY</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">AWS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">CYBERSECURITY</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">DATA SCIENCE</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">INTRO TO PROGRAMMING</a>
+                    <a href="#" class="flex items-center px-4 h-full text-[15px] font-medium tracking-wide whitespace-nowrap hover:bg-[#05aa6d] hover:text-white transition-all">INTRO TO HTML&CSS</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">BASH</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">RUST</a>
+                    <a href="#" class="flex items-center px-4 hover:bg-[#05aa6d] hover:text-white text-[15px] font-medium transition-all h-full tracking-wide">TOOLS</a>
+                </div>
+            </div>
+            <div class="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-[#282A35] via-[#282A35]/90 to-transparent flex items-center justify-end pr-3 pointer-events-auto cursor-pointer text-gray-400 hover:text-white transition-colors" onclick="document.getElementById('subNavbar').scrollBy({ left: 150, behavior: 'smooth' })">
+                <i class="fa-solid fa-chevron-right text-sm"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <main class="grow flex flex-col items-center pt-24 pb-16 px-4 relative z-10 bg-[#0D1721]">
+        <h1 class="text-5xl md:text-[80px] font-bold text-white mb-6 tracking-tight text-center">Learn to Code</h1>
+        <h2 class="text-xl md:text-2xl font-bold text-[#FFF4A3] mb-12 text-center">With the world's largest web developer site.</h2>
+        <div class="flex w-full max-w-[500px] bg-white rounded-full overflow-hidden mt-2">
+            <input type="text" placeholder="Search our tutorials, e.g. HTML" class="flex-grow py-3 px-6 text-black text-base focus:outline-none placeholder-gray-500 min-w-0">
+            <button class="bg-[#04AA6D] hover:bg-[#059862] text-white px-8 flex items-center justify-center transition-colors flex-shrink-0">
+                <i class="fa-solid fa-magnifying-glass text-lg"></i>
+            </button>
+        </div>
+        <a href="#" class="mt-8 text-white underline font-bold text-lg hover:text-gray-300 transition-colors">Not Sure Where To Begin?</a>
+    </main>
+
+    <!-- Wave Transition -->
+    <svg style="background-color:#D9EEE1;" width="100%" height="90" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path id="wavepath" d="M0,0  L100,0C30,120 30,0 0,100z" fill="#0D1721"></path>
+    </svg>
+
+    <!-- HTML -->
+    <section class="bg-[#D9EEE1] py-20">
+        <div class="max-w-[1050px] mx-auto grid lg:grid-cols-2 gap-10 items-center px-6">
+
+            <div class="text-center">
+                <h1 class="text-[80px] font-black leading-none">HTML</h1>
+                <p class="text-[21px] font-semibold mt-4 mb-8">
+                    The language for building web pages
+                </p>
+
+                <div class="space-y-4 w-[200px] mx-auto">
+                    <button class="w-full bg-[#04AA6D] text-white py-3 rounded-full font-bold">Learn HTML</button>
+                    <button class="w-full bg-[#FFF4A3] py-3 rounded-full font-bold">Video Tutorial</button>
+                    <button class="w-full bg-[#282A35] text-white py-3 rounded-full font-bold">HTML Reference</button>
+                    <button class="w-full bg-pink-200 py-3 rounded-full font-bold">Get Certified</button>
+                </div>
+            </div>
+
+            <!-- RIGHT BOX -->
+            <div class="bg-[#38444D] p-6 rounded-md shadow-lg w-[470px] mx-auto">
+                <h3 class="text-[24px] font-bold mb-4">HTML Example:</h3>
+
+                <div class="bg-[#15202B] text-white p-5 text-[15px] font-mono leading-7 rounded-[4px] border-l-4 border-[#04AA6D]">
+                    <span class="text-[#8899A6]">&lt;!DOCTYPE html&gt;</span>
+                    <br>
+
+                    <span class="text-[#8899A6]">&lt;</span><span class="text-[#F07178]">html</span><span class="text-[#8899A6]">&gt;</span>
+                    <br>
+
+                    <span class="text-[#8899A6]">&lt;</span><span class="text-[#F07178]">body</span><span class="text-[#8899A6]">&gt;</span>
+                    <br>
+                    <br> &nbsp;&nbsp;&nbsp;&nbsp;
+
+                    <span class="text-[#8899A6]">&lt;</span><span class="text-[#F07178]">h1</span><span class="text-[#8899A6]">&gt;</span><span class="text-white">Heading</span><span class="text-[#8899A6]">&lt;/</span><span class="text-[#F07178]">h1</span>
+                    <span
+                    class="text-[#8899A6]">&gt;</span>
+                        <br> &nbsp;&nbsp;&nbsp;&nbsp;
+
+                        <span class="text-[#8899A6]">&lt;</span><span class="text-[#F07178]">p</span><span class="text-[#8899A6]">&gt;</span><span class="text-white">Paragraph</span><span class="text-[#8899A6]">&lt;/</span><span class="text-[#F07178]">p</span>
+                        <span
+                        class="text-[#8899A6]">&gt;</span>
+                            <br>
+                            <br>
+
+                            <span class="text-[#8899A6]">&lt;/</span><span class="text-[#F07178]">body</span><span class="text-[#8899A6]">&gt;</span>
+                            <br>
+
+                            <span class="text-[#8899A6]">&lt;/</span><span class="text-[#F07178]">html</span><span class="text-[#8899A6]">&gt;</span>
+                </div>
+
+                <button class="mt-5 bg-[#04AA6D] text-white px-8 py-3 rounded-full font-bold">
+                    Try it Yourself
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CSS -->
+    <section class="bg-[#FFF4A3] py-20">
+        <div class="max-w-[1050px] mx-auto grid lg:grid-cols-2 gap-10 items-center px-6">
+
+            <div class="text-center">
+                <h1 class="text-[80px] font-black">CSS</h1>
+                <p class="text-[21px] font-semibold mt-4 mb-8">
+                    The language for styling web pages
+                </p>
+
+                <div class="space-y-4 w-[200px] mx-auto">
+                    <button class="w-full bg-[#04AA6D] text-white py-3 rounded-full font-bold">Learn CSS</button>
+                    <button class="w-full bg-[#282A35] text-white py-3 rounded-full font-bold">CSS Reference</button>
+                    <button class="w-full bg-pink-200 py-3 rounded-full font-bold">Get Certified</button>
+                </div>
+            </div>
+
+            <div class="bg-[#38444D] p-6 rounded-md shadow-lg w-[470px] mx-auto">
+                <h3 class="text-[24px] font-bold mb-4">CSS Example:</h3>
+
+                <div class="bg-[#282A35] text-white border-l-4 border-[#04AA6D] p-5 text-[15px] font-mono leading-8 rounded-[4px]">
+                    <span class="text-[#F07178]">body</span> <span class="text-white">{</span>
+                    <br> &nbsp;&nbsp;
+
+                    <span class="text-[#C792EA]">background</span><span class="text-white">:</span> <span class="text-white">lightblue</span><span class="text-white">;</span>
+                    <br>
+
+                    <span class="text-white">}</span>
+                    <br>
+                    <br>
+
+                    <span class="text-[#F07178]">h1</span> <span class="text-white">{</span> <span class="text-[#C792EA]">color</span><span class="text-white">:</span> <span class="text-white">white</span><span class="text-white">;</span> <span class="text-white">}</span>
+                </div>
+
+                <button class="mt-5 bg-[#04AA6D] hover:bg-[#038c5a] text-white px-8 py-3 rounded-full font-bold text-[15px] transition-colors shadow-sm block">
+                    Try it Yourself
+                </button>
+
+            </div>
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <section class="bg-[#282A35] py-20">
+        <div class="max-w-[1050px] mx-auto grid lg:grid-cols-2 gap-10 items-center px-6">
+
+            <div class="text-center text-white">
+                <h1 class="text-[70px] font-black">JavaScript</h1>
+                <p class="text-[21px] font-semibold mt-4 mb-8">
+                    The language for programming web pages
+                </p>
+
+                <div class="space-y-4 w-[200px] mx-auto">
+                    <button class="w-full bg-[#04AA6D] py-3 rounded-full font-bold">Learn JavaScript</button>
+                    <button class="w-full bg-white text-black py-3 rounded-full font-bold">JS Reference</button>
+                    <button class="w-full bg-pink-200 text-black py-3 rounded-full font-bold">Get Certified</button>
+                </div>
+            </div>
+
+            <div class="bg-[#38444D] p-6 rounded-md shadow-lg w-[470px] mx-auto text-left">
+                <h3 class="text-[24px] font-bold text-white mb-4">JavaScript Example:</h3>
+
+                <div class="bg-[#282A35] border-l-4 border-[#04AA6D] p-5 text-[15px] font-mono leading-8 rounded-[4px]">
+                    <span class="text-[#8899A6]">&lt;</span><span class="text-[#F07178]">button</span><span class="text-[#8899A6]">&gt;</span><span class="text-white">Click Me</span><span class="text-[#8899A6]">&lt;/</span><span class="text-[#F07178]">button</span>
+                    <span
+                    class="text-[#8899A6]">&gt;</span>
+                </div>
+
+                <button class="mt-5 bg-[#04AA6D] hover:bg-[#038c5a] text-white px-8 py-3 rounded-full font-bold text-[15px] transition-colors shadow-sm block">
+                    Try it Yourself
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PYTHON -->
+    <section class="bg-[#D9EEE1] py-20">
+        <div class="max-w-[1050px] mx-auto grid lg:grid-cols-2 gap-10 items-center px-6">
+
+            <div class="text-center">
+                <h1 class="text-[80px] font-black">Python</h1>
+                <p class="text-[21px] font-semibold mt-4 mb-8">
+                    A popular programming language
+                </p>
+
+                <div class="space-y-4 w-[200px] mx-auto">
+                    <button class="w-full bg-[#04AA6D] text-white py-3 rounded-full font-bold">Learn Python</button>
+                    <button class="w-full bg-[#282A35] text-white py-3 rounded-full font-bold">Python Reference</button>
+                    <button class="w-full bg-pink-200 py-3 rounded-full font-bold">Get Certified</button>
+                </div>
+            </div>
+
+            <div class="bg-[#38444D] p-6 rounded-md shadow-lg w-[470px] mx-auto text-left">
+                <h3 class="text-[24px] font-bold text-white mb-4">Python Example:</h3>
+
+                <div class="bg-[#282A35] border-l-4 border-[#04AA6D] p-5 text-[15px] font-mono leading-8 rounded-[4px]">
+                    <span class="text-[#F07178] font-bold">if</span> <span class="text-[#F78C6C]">5</span> <span class="text-white">&gt;</span> <span class="text-[#F78C6C]">2</span><span class="text-white">:</span>
+                    <br> &nbsp;&nbsp;
+
+                    <span class="text-[#FFCB6B]">print</span><span class="text-white">(</span><span class="text-[#C3E88D]">"Hello World"</span><span class="text-white">)</span>
+                </div>
+
+                <button class="mt-5 bg-[#04AA6D] hover:bg-[#038c5a] text-white px-8 py-3 rounded-full font-bold text-[15px] transition-colors shadow-sm block">
+                    Try it Yourself
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SQL -->
+    <section class="bg-[#96D4D4] py-20">
+        <div class="max-w-[1050px] mx-auto grid lg:grid-cols-2 gap-10 items-center px-6">
+
+            <div class="text-center">
+                <h1 class="text-[80px] font-black">SQL</h1>
+                <p class="text-[21px] font-semibold mt-4 mb-8">
+                    A language for accessing databases
+                </p>
+
+                <div class="space-y-4 w-[200px] mx-auto">
+                    <button class="w-full bg-[#04AA6D] text-white py-3 rounded-full font-bold">Learn SQL</button>
+                    <button class="w-full bg-[#282A35] text-white py-3 rounded-full font-bold">SQL Reference</button>
+                    <button class="w-full bg-pink-200 py-3 rounded-full font-bold">Get Certified</button>
+                </div>
+            </div>
+
+            <div class="bg-[#38444D] p-6 rounded-md shadow-lg w-[470px] mx-auto text-left">
+                <h3 class="text-[24px] font-bold text-white mb-4">SQL Example:</h3>
+
+                <div class="bg-[#282A35] border-l-4 border-[#04AA6D] p-5 text-[15px] font-mono leading-8 rounded-[4px]">
+                    <span class="text-[#82AAFF] font-bold">SELECT</span> <span class="text-white">*</span> <span class="text-[#82AAFF] font-bold">FROM</span> <span class="text-white">Customers</span>
+                    <br>
+
+                    <span class="text-[#82AAFF] font-bold">WHERE</span> <span class="text-white">Country</span><span class="text-white">=</span><span class="text-[#F07178]">'Pakistan'</span><span class="text-white">;</span>
+                </div>
+
+                <button class="mt-5 bg-[#04AA6D] hover:bg-[#038c5a] text-white px-8 py-3 rounded-full font-bold text-[15px] transition-colors shadow-sm block">
+                    Try it Yourself
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Grid Courses Section -->
+    <section class="bg-[#1D2731] w-full pt-16 pb-20 px-4 md:px-8 flex justify-center font-sans">
+        <div class="w-full max-w-[1200px]">
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-10">
+
+                <div class="bg-[#FFC0C7] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">PHP</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A web server programming language</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn PHP
+                    </a>
+                    </div>
+                </div>
+
+                <div class="bg-[#FFF4A3] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">jQuery</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A JS library for developing web pages</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn jQuery
+                    </a>
+                    </div>
+                </div>
+
+                <div class="bg-[#F3ECEA] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">Java</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A programming language</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn Java
+                    </a>
+                    </div>
+                </div>
+
+                <div class="bg-[#D9EEE1] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">C++</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A programming language</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn C++
+                    </a>
+                    </div>
+                </div>
+
+                <div class="bg-[#96D4D4] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">W3.CSS</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A CSS framework for faster and better responsive web pages</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn W3.CSS
+                    </a>
+                    </div>
+                </div>
+
+                <div class="bg-[#E7E9EB] rounded-[4px] p-10 flex flex-col justify-between shadow-sm min-h-[280px] text-center">
+                    <div>
+                        <h2 class="text-[48px] font-bold text-[#212529] tracking-tight leading-none mb-4">Bootstrap</h2>
+                        <p class="text-[18px] font-medium text-[#212529] mb-8">A CSS framework for designing better web pages</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <a href="#" class="bg-[#282A35] hover:bg-black text-white rounded-full py-3 px-10 font-bold text-[17px] transition-colors inline-block text-center shadow-md">
+                        Learn Bootstrap
+                    </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="text-white flex justify-center pt-12">
+                <main class="w-full">
+                    <div id="grid-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6"></div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login / Sign Up Section -->
+    <section class="bg-[#d9eee1] text-[#282a35] py-20 px-4 sm:px-6 md:px-12 selection:bg-[#96fffb] min-h-screen flex items-center justify-center font-sans">
+      <div class="max-w-[1020px] w-full mx-auto text-center space-y-10">
+        
+        <div class="space-y-4">
+          <h2 class="text-[52px] font-black tracking-tight text-bold text-2xl text-black">Log in / Sign Up</h2>
+          <p class="text-[17px] font-semibold text-black leading-relaxed max-w-[650px] mx-auto">
+            Create an account to track your progress, get your own website,<br />
+            and get access to more features and learning materials:
+          </p>
+        </div>
+
+        <div class="space-y-5 text-left">
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <div class="bg-white rounded-2xl p-6 relative flex justify-center items-center shadow-sm min-h-[180px]">
+              <div class="absolute -top-2 -right-2 bg-white rounded-xl shadow-md p-2 flex items-center justify-center border border-gray-100">
+                <span class="text-xl">💪</span>
+              </div>
+              <div class="flex flex-col items-center justify-center">
+                <div class="w-28 h-28 relative flex items-center justify-center">
+                  <span class="text-[90px] leading-none select-none">🐱</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between items-center shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-gray-50 max-w-[360px] min-h-[190px] font-sans">
+  
+              <div class="flex items-center justify-center gap-1 w-full pt-1">
+                <svg class="w-14 h-14 text-[#FC9400]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" fill="#ff4a00" opacity="0.2"/>
+                </svg>
+                
+                <div class="text-left">
+                  <p class="text-[16px] font-medium text-gray-500 tracking-tight leading-tight">Current Streak</p>
+                  <p class="text-[16px] font-medium text-[#FC9400] leading-tight">
+                    7 <span class="text-[16px] font-semibold text-[#FC9400]">days</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="w-full border-t border-gray-100/70 my-4"></div>
+
+              <div class="flex justify-between w-full px-1">
+                
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FC9400]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-bold text-neutral-700">M</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FC9400]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-bold text-neutral-700">T</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FC9400]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-bold text-neutral-700">W</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FFF0D9]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-black text-[#FC9400]">T</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FFF0D9]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-semibold text-[#A1A1A1]">F</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FFF0D9]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-semibold text-[#A1A1A1]">S</span>
+                </div>
+
+                <div class="flex flex-col items-center gap-2">
+                  <svg class="w-6 h-6 text-[#FFF0D9]" viewBox="0 0 24 24" fill="currentColor"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                  <span class="text-[13px] font-semibold text-[#A1A1A1]">S</span>
+                </div>
+
+              </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl p-6 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.02)] border border-gray-50/50 max-w-[350px] min-h-[180px] font-sans">
+  
+              <div class="flex items-center gap-4">
+                <div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+                  <svg class="w-full h-full text-[#daecd8] fill-current" viewBox="0 0 100 100" style="color: #e2f0ea;">
+                    <path d="M50 5 L92 36 L76 86 L24 86 L8 36 Z" stroke="#cde3db" stroke-width="4" stroke-linejoin="round" rx="5"/>
+                    <path d="M50 12 L85 38 L72 80 L28 80 L15 38 Z" fill="#ebf5f1" />
+                  </svg>
+                  <div class="absolute w-4 h-4 bg-white border-2 border-[#a4c9be] rotate-45 rounded-sm shadow-sm"></div>
+                  <span class="absolute text-[8px] text-[#a4c9be] top-4 left-3">✦</span>
+                  <span class="absolute text-[8px] text-[#a4c9be] top-3 right-3">✦</span>
+                  <span class="absolute text-[8px] text-[#a4c9be] bottom-3 left-6">✦</span>
+                </div>
+
+                <h4 class="text-[18px] font-medium text-[#1f2129]">Silver League</h4>
+              </div>
+
+              <div class="flex items-center gap-2 mt-4 text-[#1f2129]">
+                <span class="text-[16px]">You're ranked</span>
+                <span class="bg-[#e6f3fc] text-[#42677a] font-bold text-[14px] px-2 py-1 rounded-lg">#12</span>
+              </div>
+
+              <p class="text-[14px] text-[#7a8293] mt-2 tracking-wide">
+                Earn 200 XP to advance to #11
+              </p>
+            </div>
+
+          </div>
+
+          <div class="bg-white px-4 py-6 rounded grid grid-cols-1 md:grid-cols-3 gap-5">
+            
+            <div class="bg-white rounded-2xl p-6 flex flex-col items-center justify-center text-center border border-gray-200 min-h-[220px]">
+              <div class="bg-[#FFE63C] text-black font-black text-[26px] w-14 h-14 flex items-center justify-center rounded-xl shadow-sm mb-3">JS</div>
+              <div class="flex items-center gap-1 text-[11px] text-gray-400 font-medium uppercase tracking-wider">
+                <svg class="w-3 h-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                Advanced level
+              </div>
+              <h4 class="text-xl font-black text-[#282a35] mt-0.5">JavaScript</h4>
+              <a href="#" class="text-xs font-medium text-[#04aa6d] decoration-2 mt-3 hover:text-[#038354]">Change</a>
+            </div>
+            
+            <div class="md:col-span-2 flex flex-col justify-between gap-3">
+              
+              <div class="bg-white rounded-2xl p-4 flex items-center justify-between border border-[#059862] shadow-sm">
+                <div class="flex items-center gap-4">
+                  <span class="text-2xl p-2 bg-[#D9EEE1] rounded border border-neutral-100">💡</span>
+                  <div>
+                    <h5 class="text-[14px] font-black text-[#282a35]">JavaScript Tutorial</h5>
+                    <p class="text-xs text-gray-400 font-medium mt-1">Next up: Introduction</p>
+                  </div>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                  <div class="w-10 h-10 rounded-full border-[3.5px] border-[#04aa6d] border-t-gray-200 flex items-center justify-center text-[11px] font-black text-gray-700">44%</div>
+                  <button class="bg-[#04aa6d] text-white font-bold text-sm px-5 py-2.5 rounded hover:bg-[#059862] shadow-sm transition">Continue</button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                  <span class="text-[14px] font-medium text-gray-700 flex items-center gap-2">🏋️ Exercises</span>
+                  <div class="w-8 h-8 rounded-full border-4 border-[#059862] border-t-gray-100 flex items-center justify-center text-[10px] font-black text-gray-700">22%</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                  <span class="text-[14px] font-medium text-gray-700 flex items-center gap-2">🏆 Challenges</span>
+                  <div class="w-8 h-8 rounded-full border-4 border-[#059862] border-t-gray-100 flex items-center justify-center text-[10px] font-black text-gray-700">12%</div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm cursor-pointer hover:bg-neutral-50 transition border border-transparent hover:border-neutral-100">
+                  <span class="text-lg">🎓</span><span class="text-[14px] font-medium text-gray-700">Course</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 flex items-center gap-3 shadow-sm cursor-pointer hover:bg-neutral-50 transition border border-transparent hover:border-neutral-100">
+                  <span class="text-lg">📝</span><span class="text-[14px] font-medium text-gray-700">Test & Exam</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="bg-[#ffffff] rounded-t-xl p-4 shadow-inner space-y-4">
+            <h3 class="font-bold text-[17px] text-gray-500 tracking-wide px-1">Coding Workspace</h3>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              
+              <div class="bg-[#f3f4f6] rounded-sm border border-white/60 overflow-hidden flex flex-col justify-between p-4 h-[180px] relative">
+                <div class="text-[11px] text-gray-400 font-mono border-b border-gray-200/60 pb-1.5 flex justify-between items-center">
+                  <span class="truncate pr-2">https://myfirstportfolio</span>
+                  <span class="text-xs shrink-0 text-gray-400 opacity-60">🔗</span>
+                </div>
+                <div class="text-center space-y-1.5 my-auto">
+                  <p class="text-[9px] text-gray-400 uppercase tracking-widest font-bold">Welcome</p>
+                  <h5 class="text-[14px] font-black text-gray-800 leading-tight">My First Portfolio</h5>
+                  <p class="text-[10px] text-gray-400 font-medium">I am learning frontend development and building cool stuff</p>
+                </div>
+                <button class="text-[10px] font-bold text-gray-600 bg-white border border-gray-200 rounded-lg py-1.5 px-3.5 mx-auto w-fit shadow-sm hover:bg-gray-50 transition">
+                  View my portfolio
+                </button>
+              </div>
+
+              <div class="bg-white rounded-sm border border-neutral-200 overflow-hidden flex flex-col p-3 h-[180px] relative">
+                <div class="bg-amber-50 text-amber-800 font-black text-[9px] px-1.5 py-0.5 w-fit rounded shadow-sm mb-1.5 tracking-wider">HAPPY PAWS</div>
+                <div class="w-full h-full rounded-xl bg-cover bg-center overflow-hidden relative" style="background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=400&q=80')">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent w-full h-full p-3 flex flex-col justify-end text-white">
+                    <p class="text-[9px] font-bold tracking-wider text-gray-200 opacity-90">DOG CARETAKERS</p>
+                    <h5 class="text-[13px] font-black tracking-tight uppercase text-white">NEW FOUNDLAND</h5>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-sm border border-neutral-200 overflow-hidden flex flex-col justify-between items-center p-5 h-[180px]">
+                <div class="w-11 h-11 rounded-full bg-neutral-900 flex items-center justify-center text-white text-sm font-black shadow-md border-2 border-neutral-700">12</div>
+                <div class="text-center space-y-0.5">
+                  <h5 class="text-[15px] font-black tracking-widest text-neutral-900">TWELVE.</h5>
+                  <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest">THE COMPANY</p>
+                </div>
+                <button class="w-full text-[10px] font-mono font-bold py-2 bg-neutral-900 text-white rounded-xl hover:bg-black uppercase tracking-widest transition shadow-sm">
+                  Visit our website
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <a href="#" class="inline-block bg-[#04aa6d] text-white text-[20px] px-26 py-3 rounded-full font-bold hover:bg-[#059862] shadow-md transition duration-150 transform hover:-translate-y-0.5">
+            Sign Up
+          </a>
+        </div>
+
+      </div>
+    </section> 
+    
+    <!-- Code Editor Section -->
+    <section class="bg-[#0F172A] text-white antialiased">
+        <div class="py-20 px-6">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-5xl font-bold mb-4 tracking-tight text-center">Code Editor</h2>
+                <p class="text-gray-300 text-lg mb-10 text-center">With our online code editor, you can edit code and view the result in your browser</p>
+
+                <div class="bg-[#E2E8F0] rounded-xl shadow-2xl overflow-hidden mb-6 border border-gray-300 text-left">
+                    <div class="bg-[#F1F5F9] px-4 py-3 flex items-center justify-between border-b border-gray-300">
+                        <div class="flex gap-2">
+                            <div class="w-3 h-3 rounded-full bg-[#EF4444]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[#F59E0B]"></div>
+                            <div class="w-3 h-3 rounded-full bg-[#10B981]"></div>
+                        </div>
+                        <div class="bg-white text-xs text-gray-500 px-12 py-1 rounded border border-gray-200 font-mono w-1/2 text-center truncate">
+                            www.w3schools.com/tryit/
+                        </div>
+                        <div class="w-10"></div>
+                    </div>
+
+                    <div class="bg-[#F8FAFC] border-b border-gray-300 flex flex-wrap items-center px-2">
+                        <button class="bg-[#475569] text-white px-4 py-2 text-sm font-semibold border-r border-gray-300">Frontend</button>
+                        <button class="text-gray-700 px-4 py-2 text-sm font-semibold hover:bg-gray-100">Backend</button>
+
+                        <div class="flex items-center gap-3 ml-auto px-4 py-1.5 text-gray-500">
+                            <i class="fa-solid fa-house cursor-pointer hover:text-gray-800"></i>
+                            <i class="fa-solid fa-bars cursor-pointer hover:text-gray-800"></i>
+                            <i class="fa-solid fa-floppy-disk cursor-pointer hover:text-gray-800"></i>
+                            <i class="fa-solid fa-circle-half-stroke cursor-pointer hover:text-gray-800"></i>
+                            <button class="bg-[#04AA6D] hover:bg-[#039861] text-white px-4 py-1 rounded text-sm font-bold flex items-center gap-1 transition-colors">
+                                Run <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            <span class="text-xs text-gray-400 font-mono hidden sm:inline">Result Size: 456 x 221</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 bg-white font-mono text-sm h-64">
+                        <div class="p-4 border-r border-gray-200 overflow-y-auto text-gray-800 bg-[#F8FAFC] leading-relaxed">
+                            <span class="text-blue-600">&lt;!DOCTYPE html&gt;</span>
+                            <br>
+                            <span class="text-blue-800">&lt;html&gt;</span>
+                            <br>
+                            <span class="text-blue-800">&lt;body&gt;</span>
+                            <br>
+                            <br>
+                            <span class="text-blue-800">&lt;h1&gt;</span>Hello World!<span class="text-blue-800">&lt;/h1&gt;</span>
+                            <br>
+                            <span class="text-blue-800">&lt;p&gt;</span>This is a paragraph.<span class="text-blue-800">&lt;/p&gt;</span>
+                            <br>
+                            <br>
+                            <span class="text-blue-800">&lt;/body&gt;</span>
+                            <br>
+                            <span class="text-blue-800">&lt;/html&gt;</span>
+                        </div>
+                        <div class="p-4 text-black overflow-y-auto bg-white flex flex-col gap-4">
+                            <h1 class="text-2xl font-bold font-sans">Hello World!</h1>
+                            <p class="font-sans text-neutral-700">This is a paragraph.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-start gap-4 mt-6">
+                    <button class="w-full sm:w-auto bg-[#04AA6D] hover:bg-[#039861] text-white font-bold px-6 py-3 rounded text-base transition-colors shadow-md text-center sm:text-left">
+                        Try Frontend Editor (HTML/CSS/JS)
+                    </button>
+                    <button class="w-full sm:w-auto bg-[#FFF4A3] hover:bg-[#F2E680] text-[#1F2937] font-bold px-6 py-3 rounded text-base transition-colors shadow-md text-center sm:text-left">
+                        Try Backend Editor (Python/PHP/Java/C..)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- W3Schools Spaces Section -->
+    <div class="bg-[#fafafa] text-gray-900 font-sans flex flex-col items-center justify-center py-12 px-4">
+        <div class="w-full max-w-5xl text-center flex flex-col items-center space-y-6">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-black">W3Schools Spaces</h1>
+            <div class="space-y-2 max-w-2xl">
+                <p class="text-lg md:text-xl font-bold text-gray-800">
+                    If you want to create your own website, check out
+                    <a href="#" class="text-[#04aa6d] underline underline-offset-4 hover:text-[#038c56] transition">W3Schools Spaces</a>.
+                </p>
+                <p class="text-sm md:text-base font-semibold text-gray-700 tracking-wide">No installation required - just open your browser and start coding:</p>
+            </div>
+
+            <!-- FIXED: Spaces editor box responsive -->
+            <div class="w-full bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden my-4 text-left flex flex-col spaces-editor-box">
+                <div class="bg-[#f1f5f9] border-b border-gray-200 px-4 py-2 flex items-center justify-between text-xs text-gray-500 flex-wrap gap-2">
+                    <div class="flex items-center space-x-3">
+                        <span class="font-bold text-gray-700">📁 the-tutor</span>
+                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-[10px]">Saved</span>
+                    </div>
+                    <div class="hidden sm:flex space-x-2 bg-white border border-gray-300 rounded px-2 py-1 text-[11px]">
+                        <span>⬜</span><span>🪟</span><span>📋</span>
+                    </div>
+                    <div class="text-gray-600 bg-gray-100 px-3 py-1 rounded border border-gray-200 truncate max-w-[200px]">
+                        https://the-tutor.w3spaces.com 🔗
+                    </div>
+                </div>
+
+                <!-- FIXED: spaces editor inner uses responsive class -->
+                <div class="spaces-editor-inner">
+                    <!-- File panel: hidden on mobile, visible on md+ -->
+                    <div class="spaces-file-panel bg-[#f8fafc] p-3 text-xs space-y-2 font-mono text-gray-700 select-none">
+                        <div class="font-bold text-gray-400 uppercase tracking-wider text-[10px] mb-2">Files</div>
+                        <div class="text-gray-900 font-semibold">▼ client</div>
+                        <div class="pl-3 text-gray-500">▶ public</div>
+                        <div class="text-gray-900 font-semibold">▼ src</div>
+                        <div class="pl-3 text-gray-500">▶ actions</div>
+                        <div class="pl-3 text-gray-500">▶ components</div>
+                        <div class="pl-3 font-semibold text-gray-900">▼ styles</div>
+                        <div class="pl-6 bg-emerald-50 text-emerald-700 font-bold py-1 rounded border-l-2 border-[#04aa6d]">🎨 variables.scss</div>
+                        <div class="pl-6 text-gray-600">📄 AboutMe.jsx</div>
+                        <div class="pl-6 text-gray-600">📄 ContactMe.jsx</div>
+                    </div>
+
+                    <!-- Code panel -->
+                    <div class="spaces-code-panel bg-white p-4 font-mono text-xs overflow-y-auto">
+                        <div class="flex border-b border-gray-200 -mt-4 -mx-4 mb-3 bg-[#f8fafc]">
+                            <span class="px-3 py-2 text-gray-400 border-r border-gray-200">README.md</span>
+                            <span class="px-4 py-2 bg-white text-emerald-600 font-bold border-t-2 border-[#04aa6d] border-r border-gray-200">variables.scss</span>
+                        </div>
+                        <div class="space-y-1.5 text-gray-800">
+                            <div class="flex"><span class="w-6 text-gray-400 select-none">1</span><span class="text-blue-600">$color-black</span>: #000;</div>
+                            <div class="flex"><span class="w-6 text-gray-400 select-none">2</span><span class="text-blue-600">$color-grey</span>: #f4f4f4;</div>
+                            <div class="flex"><span class="w-6 text-gray-400 select-none">3</span><span class="text-blue-600">$color-pink</span>: <span class="border border-pink-300 inline-block w-2 h-2 bg-[#ffc0cb] mr-1"></span>#FFC0CB;</div>
+                            <div class="flex"><span class="w-6 text-gray-400 select-none">4</span><span class="text-blue-600">$color-white</span>: #FFF;</div>
+                            <div class="flex"><span class="w-6 text-gray-400 select-none">5</span><span class="text-blue-600">$color-menu</span>: <span class="border border-emerald-300 inline-block w-2 h-2 bg-[#04aa6d] mr-1"></span>#04aa6d;</div>
+                        </div>
+                    </div>
+
+                    <!-- Preview panel: hidden on xs, visible sm+ -->
+                    <div class="spaces-preview-panel bg-gray-900 text-white">
+                        <div class="bg-gray-800 text-[11px] px-3 py-1.5 flex justify-between items-center text-gray-400 border-b border-gray-700">
+                            <span class="font-bold text-white">TUTOR Adrienne</span>
+                            <span class="border border-gray-600 px-1.5 py-0.5 rounded text-[10px]">Menu</span>
+                        </div>
+                        <div class="flex-1 bg-gradient-to-b from-gray-800 to-black p-6 flex flex-col justify-end items-center text-center space-y-4 relative">
+                            <div class="w-16 h-16 rounded-full bg-gray-500 border-2 border-white overflow-hidden shadow-lg">
+                                <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200')"></div>
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-[10px] uppercase text-emerald-400 font-bold tracking-widest">Online tutoring with Adrienne</p>
+                                <h3 class="text-xl font-black leading-tight">Learn Coding &<br>Programming</h3>
+                            </div>
+                            <button class="bg-[#04aa6d] text-white text-[10px] font-bold px-3 py-1.5 rounded-md absolute bottom-3 right-3 shadow">💬 Help</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button class="bg-[#04aa6d] text-white font-bold text-lg px-12 py-3.5 rounded-full shadow-md hover:bg-[#038c56] active:scale-95 transition-all duration-150 cursor-pointer">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Become a Plus User -->
+    <div class="bg-[#0f1724] text-white font-sans flex flex-col items-center justify-center py-16 px-4">
+        <div class="w-full max-w-2xl text-center flex flex-col items-center space-y-6">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">Become a Plus User</h1>
+            <p class="text-lg md:text-xl font-bold text-[#ff9aa2] tracking-wide">And unlock powerful features:</p>
+            <div class="feature-list pt-2 pb-4 space-y-4 font-semibold text-base md:text-lg pl-17.5 m-0">
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Browse W3Schools <span class="font-black">without ads</span></p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Build and host Websites</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Unlimited challenges</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Unlimited practice tests</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Get extra credits</p>
+                </div>
+                <div class="flex items-center space-x-3">
+                    <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                    <p class="text-gray-100 text-left">Priority support</p>
+                </div>
+            </div>
+            <div class="pt-4 w-full flex justify-center">
+                <button class="bg-[#04aa6d] text-white font-bold text-base md:text-lg px-25 py-3 rounded-full shadow-md hover:bg-[#038c56] active:scale-95 transition-all duration-150 cursor-pointer tracking-wide">Learn More</button>
+            </div>
+        </div>
+    </div>
+
+    <hr style="margin:0;border:2px solid grey;width:50%;margin:auto;">
+
+    <!-- For Teachers Section -->
+    <div class="bg-[#0f1724] text-white font-sans flex items-center justify-center py-16 px-6">
+        <div class="w-full max-w-6xl teachers-grid">
+            <!-- Left content -->
+            <div class="flex flex-col items-center lg:items-start text-center lg:text-left space-y-6 lg:pl-12">
+                <h1 class="text-5xl md:text-6xl font-black tracking-tight text-white">For Teachers</h1>
+                <p class="text-lg md:text-xl font-bold text-gray-200 tracking-wide ml-11 pl-12.5">Streamline your teaching:</p>
+                <div class="feature-list space-y-4 font-bold text-base md:text-lg pt-2">
+                    <div class="flex items-center space-x-3 justify-center lg:justify-start">
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                        <p class="text-gray-100 text-left">Manage your classroom</p>
+                    </div>
+                    <div class="flex items-center space-x-3 justify-center lg:justify-start">
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                        <p class="text-gray-100 text-left">Ready-to-use learning materials</p>
+                    </div>
+                    <div class="flex items-center space-x-3 justify-center lg:justify-start">
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                        <p class="text-gray-100 text-left">Customize study plans</p>
+                    </div>
+                    <div class="flex items-center space-x-3 justify-center lg:justify-start">
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                        <p class="text-gray-100 text-left">Track student progress</p>
+                    </div>
+                    <div class="flex items-center space-x-3 justify-center lg:justify-start">
+                        <span class="flex items-center justify-center w-6 h-6 rounded-full bg-[#b2dfdb] text-[#0f1724] text-xs font-bold shrink-0">✓</span>
+                        <p class="text-gray-100 text-left">Interactive coding challenges</p>
+                    </div>
+                </div>
+                <div class="pt-4 w-full flex justify-center lg:justify-start pl-23">
+                    <button class="bg-[#04aa6d] text-white font-bold text-base md:text-lg px-14 py-3 rounded-full shadow-md hover:bg-[#038c56] active:scale-95 transition-all duration-150 cursor-pointer tracking-wide">Learn More</button>
+                </div>
+            </div>
+
+            <!-- Right: Dashboard mockup with badges -->
+            <div class="relative w-full max-w-xl mx-auto flex justify-center items-center py-16">
+                <!-- FIXED: badges hidden on xs to prevent overlap -->
+                <div class="teacher-badge absolute top-0 right-4 md:right-12 bg-white text-gray-900 px-3 py-1.5 rounded-lg shadow-lg text-xs font-bold items-center space-x-2 z-30 border border-gray-100">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>Track students' progress</span>
+                </div>
+                <div class="teacher-badge absolute top-12 right-0 md:right-4 bg-white text-gray-900 px-3 py-1.5 rounded-lg shadow-lg text-xs font-bold items-center space-x-2 z-30 border border-gray-100">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>Personalize learning</span>
+                </div>
+
+                <div class="w-[90%] bg-white rounded-xl shadow-2xl border border-gray-200 overflow-hidden text-gray-800 flex flex-col h-[380px] text-left transform -rotate-1 z-10 font-sans text-[11px]">
+                    <div class="bg-[#f8fafc] border-b border-gray-200 px-4 py-2 flex items-center justify-between font-bold text-gray-700">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-emerald-600 text-sm">w3</span>
+                            <span class="text-gray-900">Class Progress Dashboard</span>
+                        </div>
+                        <div class="text-gray-400 font-normal">Python 202 &nbsp;&nbsp; ▼</div>
+                    </div>
+                    <div class="flex flex-1 overflow-hidden">
+                        <div class="w-10 bg-[#f1f5f9] border-r border-gray-200 flex flex-col items-center py-4 space-y-4 text-gray-400">
+                            <div class="text-emerald-600 bg-emerald-50 p-1.5 rounded">📊</div>
+                            <div>👥</div>
+                            <div>📚</div>
+                            <div>⚙️</div>
+                        </div>
+                        <div class="flex-1 p-4 overflow-y-auto space-y-4 grid grid-cols-3 gap-4">
+                            <div class="col-span-2 space-y-4">
+                                <div class="border border-gray-200 rounded-lg p-3 bg-white space-y-2">
+                                    <div class="flex justify-between font-bold text-gray-900">
+                                        <span>Class Performance Over Time</span>
+                                        <span class="text-[9px] text-gray-400">⚡ Study &nbsp; ⚡ Home</span>
+                                    </div>
+                                    <div class="h-24 w-full bg-slate-50 rounded border-b border-l border-gray-200 relative flex items-end p-1">
+                                        <div class="absolute bottom-4 left-4 right-4 h-[2px] bg-emerald-500 transform rotate-6"></div>
+                                        <div class="absolute bottom-8 left-12 right-2 h-[2px] bg-blue-400 transform -rotate-12"></div>
+                                        <div class="w-full flex justify-between text-[8px] text-gray-400 pt-1 mt-20">
+                                            <span>Jan</span><span>Mar</span><span>May</span><span>Jul</span><span>Sep</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2 text-center">
+                                    <div class="bg-slate-50 p-2 rounded border border-gray-100">
+                                        <p class="text-gray-400 text-[9px]">Student Engagement</p>
+                                        <p class="text-sm font-black text-gray-900">89% 🔥</p>
+                                    </div>
+                                    <div class="bg-slate-50 p-2 rounded border border-gray-100">
+                                        <p class="text-gray-400 text-[9px]">Avg. Study Time</p>
+                                        <p class="text-sm font-black text-gray-900">12.5 hrs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-1 border border-gray-200 rounded-lg p-3 bg-white space-y-2">
+                                <p class="font-bold text-gray-900">Class Progress</p>
+                                <div class="space-y-2 text-[10px]">
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>Liam Chen</span><span class="text-emerald-600">92%</span></div>
+                                        <div class="w-full bg-gray-100 h-1.5 rounded-full">
+                                            <div class="bg-emerald-500 h-1.5 rounded-full w-[92%]"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>Sana Malik</span><span class="text-emerald-600">85%</span></div>
+                                        <div class="w-full bg-gray-100 h-1.5 rounded-full">
+                                            <div class="bg-emerald-500 h-1.5 rounded-full w-[85%]"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>Nora M.</span><span class="text-emerald-600">74%</span></div>
+                                        <div class="w-full bg-gray-100 h-1.5 rounded-full">
+                                            <div class="bg-emerald-400 h-1.5 rounded-full w-[74%]"></div>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1">
+                                        <div class="flex justify-between"><span>Alex K.</span><span class="text-amber-500">56%</span></div>
+                                        <div class="w-full bg-gray-100 h-1.5 rounded-full">
+                                            <div class="bg-amber-400 h-1.5 rounded-full w-[56%]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="teacher-badge absolute bottom-12 left-0 bg-white text-gray-900 px-3 py-1.5 rounded-lg shadow-lg text-xs font-bold items-center space-x-2 z-30 border border-gray-100">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>Give instant feedback</span>
+                </div>
+                <div class="teacher-badge absolute bottom-0 left-8 md:left-20 bg-white text-gray-900 px-3 py-1.5 rounded-lg shadow-lg text-xs font-bold items-center space-x-2 z-30 border border-gray-100">
+                    <span class="text-emerald-600 font-bold">✓</span>
+                    <span>Adjust goals based on individual needs.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Color Picker Section -->
+    <div class="bg-[#f3ece9] text-gray-900 font-sans flex flex-col items-center justify-center py-20 px-4">
+        <div class="w-full max-w-2xl text-center flex flex-col items-center space-y-4">
+            <h1 class="text-5xl md:text-6xl font-black tracking-tight text-black">Color Picker</h1>
+            <p class="text-base md:text-lg font-bold text-gray-900 tracking-wide pt-1">W3Schools' famous color picker:</p>
+            <img src="image3.png" alt="Color Picker">
+            <div class="hexagon-picker w-full h-full absolute top-0 left-0"></div>
+            <div class="hexagon-overlay w-full h-full absolute top-0 left-0 opacity-80"></div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Code Game Section -->
+    <div class="bg-[#80ced1] text-[#0e1e38] flex flex-col items-center justify-center py-16 px-4 select-none">
+        <div class="w-full max-w-2xl text-center flex flex-col items-center space-y-2">
+            <h1 class="freckle-font text-4xl md:text-5xl tracking-wide font-normal">Code Game</h1>
+            <p class="freckle-font text-xl md:text-2xl tracking-wide font-normal pt-1">Help the Lynx collect pine cones!</p>
+            <img src="image2.png" alt="">
+            <div class="pt-2">
+                <button class="bg-[#1f2430] text-white font-sans font-bold text-base px-12 py-3.5 rounded-full shadow-md hover:bg-[#2d3243] active:scale-95 transition-all duration-150 cursor-pointer tracking-wide">Play Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exercises and Quizzes -->
+    <div class="bg-[#0f1724] text-white font-sans flex flex-col items-center justify-center py-16 px-4 select-none">
+        <div class="w-full max-w-4xl text-center flex flex-col items-center space-y-4">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">Exercises and Quizzes</h1>
+            <p class="text-base md:text-lg font-bold text-gray-200 tracking-wide pb-6">Test your skills!</p>
+            <!-- FIXED: exercises-grid responsive -->
+            <div class="exercises-grid gap-4">
+                <button class="bg-[#04aa6d] text-white font-black text-2xl md:text-3xl h-44 md:h-40 md:w-125 rounded-lg shadow-md hover:bg-[#038c56] transition-all duration-150 active:scale-[0.99] cursor-pointer flex items-center justify-center">Exercises</button>
+                <button class="bg-[#fff4a3] text-[#0f1724] font-black text-2xl md:text-3xl h-44 md:h-40 md:w-125 rounded-lg shadow-md hover:bg-[#ffe875] transition-all duration-150 active:scale-[0.99] cursor-pointer flex items-center justify-center">Quizzes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web Templates Section -->
+    <div class="bg-[#38444d] text-white font-sans flex flex-col items-center justify-center py-16 px-4 select-none">
+        <div class="w-full max-w-5xl text-center flex flex-col items-center space-y-4">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">Web Templates</h1>
+            <p class="text-sm md:text-base font-semibold text-gray-200 tracking-wide pb-4">
+                Browse our selection of <span class="font-black text-white">free</span> responsive HTML Templates
+            </p>
+
+            <!-- FIXED: templates showcase responsive heights -->
+            <div class="templates-showcase h-[200px] sm:h-[260px] md:h-[360px]">
+                <!-- Side cards: hidden on mobile, shown on sm+ -->
+                <div class="template-side template-side-left bg-white rounded-md shadow-lg border-4 border-gray-500/80 overflow-hidden opacity-90 hover:scale-105 z-10">
+                    <div class="bg-gray-100 h-4 border-b border-gray-200 px-2 flex items-center space-x-1">
+                        <div class="w-1.5 h-1.5 bg-red-400 rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-green-400 rounded-full"></div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=400" alt="Architect Template" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Center card: always visible -->
+                <div class="template-center bg-white rounded-lg shadow-2xl border-4 border-gray-600/90 overflow-hidden z-30 hover:scale-[1.02] transition-transform">
+                    <div class="bg-gray-200 h-5 border-b border-gray-300 px-2 flex items-center justify-between text-[8px] text-gray-500">
+                        <div class="flex items-center space-x-1">
+                            <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                            <div class="w-1.5 h-1.5 bg-gray-400 rounded-full"></div>
+                        </div>
+                        <div class="bg-white w-24 h-3 rounded border border-gray-300 text-center text-[7px] flex items-center justify-center">mywebsite.com</div>
+                        <div class="w-2"></div>
+                    </div>
+                    <div class="relative w-full h-full">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=500" alt="Portfolio Template Center" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/10 flex items-center justify-center">
+                            <span class="bg-black/80 text-white font-mono text-[9px] md:text-xs px-3 py-1 tracking-widest uppercase border border-gray-700">My Template</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Side card right -->
+                <div class="template-side template-side-right bg-white rounded-md shadow-lg border-4 border-gray-500/80 overflow-hidden opacity-90 hover:scale-105 z-10">
+                    <div class="bg-gray-100 h-4 border-b border-gray-200 px-2 flex items-center space-x-1">
+                        <div class="w-1.5 h-1.5 bg-red-400 rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></div>
+                        <div class="w-1.5 h-1.5 bg-green-400 rounded-full"></div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=400" alt="Travel Template" class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="pt-4 w-full flex justify-center">
+                <button class="full-btn-mobile bg-[#202430] text-white font-bold text-base py-3.5 rounded-full shadow-lg hover:bg-[#2c3141] active:scale-95 transition-all duration-150 cursor-pointer tracking-wide">Browse Templates</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kickstart Your Career / Certifications -->
+    <div class="bg-[#0f1724] text-white cert-section flex flex-col justify-between select-none font-sans overflow-x-hidden">
+        <div class="w-full max-w-7xl mx-auto px-6 md:px-16 pt-20 pb-12 flex-1 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center relative">
+            <div class="lg:col-span-2 space-y-6 text-left z-10">
+                <h1 class="cert-heading font-black tracking-tight text-[#ffc0c7]">Kickstart your career</h1>
+                <p class="text-3xl md:text-4xl lg:text-5xl font-bold text-[#ffc0c7] tracking-tight leading-tight pt-2">Get certified by completing a course</p>
+                <div class="pt-6">
+                    <button class="bg-[#04aa6d] text-white font-bold text-base md:text-lg px-10 py-3.5 rounded-full shadow-md hover:bg-[#038c56] active:scale-95 transition-all duration-150 cursor-pointer tracking-wide">Get started</button>
+                </div>
+            </div>
+            <div class="lg:col-span-1 flex justify-center lg:justify-end items-center relative pt-12 lg:pt-0">
+                <div class="absolute left-[-20px] top-[-10px] w-32 h-20 hidden md:block opacity-80 pointer-events-none transform -rotate-12">
+                    <svg class="w-full h-full" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 20C40 60 70 80 90 50C105 25 80 10 70 30C55 60 110 75 145 65" stroke="white" stroke-width="2" stroke-linecap="round" />
+                        <path d="M135 55L147 65L138 75" stroke="white" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="relative w-48 h-48 md:w-56 md:h-56 bg-[#04aa6d] rounded-full flex flex-col items-center justify-center border-4 border-emerald-500 shadow-2xl transform rotate-12 hover:rotate-0 transition-transform duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-between items-center text-center text-[10px] font-black uppercase tracking-widest text-emerald-100">
+                        <div class="tracking-[0.2em] pt-1">w3schools</div>
+                        <div class="flex justify-between w-full px-2 text-[9px] font-bold">
+                            <span>Certified</span><span>2026</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center text-white mt-2">
+                        <svg class="w-24 h-16 fill-current" viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 10 L25 45 L35 25 L45 45 L60 10 L48 10 L40 32 L32 15 L25 32 L18 10 Z" />
+                            <text x="65" y="38" font-size="28" font-family="sans-serif" font-weight="900">3</text>
+                        </svg>
+                    </div>
+                    <div class="absolute bottom-3 w-1.5 h-1.5 bg-white rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How To Section -->
+    <div class="bg-[#1D2A35] text-white font-sans flex flex-col items-center justify-center py-16 px-4 select-none">
+        <div class="w-full max-w-4xl text-center flex flex-col items-center space-y-3">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-white">How To Section</h1>
+            <p class="text-base md:text-lg font-bold text-gray-200 tracking-wide">Code snippets for HTML, CSS and JavaScript</p>
+            <p class="text-sm md:text-base font-medium text-gray-300 tracking-wide pb-4">For example, how to create a slideshow:</p>
+
+            <div class="w-full max-w-3xl bg-[#e1e5eb] rounded-t-lg overflow-hidden shadow-2xl border border-gray-700/50">
+                <div class="bg-[#f1f3f4] px-4 py-2.5 flex items-center border-b border-gray-300/80 relative">
+                    <div class="flex items-center space-x-2 absolute left-4">
+                        <div class="w-3 h-3 bg-[#ff5f56] rounded-full"></div>
+                        <div class="w-3 h-3 bg-[#ffbd2e] rounded-full"></div>
+                        <div class="w-3 h-3 bg-[#27c93f] rounded-full"></div>
+                    </div>
+                    <div class="bg-white text-gray-500 text-xs py-1 px-4 rounded border border-gray-300 w-full max-w-md mx-auto text-center font-normal tracking-wide truncate">
+                        www.w3schools.com/howto/
+                    </div>
+                </div>
+                <div class="relative w-full h-[200px] sm:h-[280px] md:h-[380px] bg-black" id="slideshow">
+                    <img id="slide-img" src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000" alt="Slideshow" class="w-full h-full object-cover opacity-90 transition-opacity duration-500">
+                    <div class="absolute top-4 left-4 text-xs font-bold tracking-widest bg-black/30 px-2 py-0.5 rounded text-white/90" id="slide-counter">1 / 3</div>
+                    <button onclick="changeSlide(-1)" class="absolute left-0 top-1/2 -translate-y-1/2 text-white hover:bg-black/40 text-xl font-bold px-4 py-6 transition-colors duration-150 cursor-pointer">&#10094;</button>
+                    <button onclick="changeSlide(1)" class="absolute right-0 top-1/2 -translate-y-1/2 text-white hover:bg-black/40 text-xl font-bold px-4 py-6 transition-colors duration-150 cursor-pointer">&#10095;</button>
+                    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 text-white text-sm md:text-base font-semibold tracking-wide drop-shadow-md bg-black/10 px-4 py-1 rounded" id="slide-caption">Caption Text</div>
+                </div>
+                <div class="bg-[#f1f3f4] py-4 border-t border-gray-300 flex justify-center items-center space-x-2" id="slide-dots"></div>
+            </div>
+
+            <div class="pt-6 w-full flex justify-center">
+                <button class="full-btn-mobile w-63 bg-[#202430] text-white font-bold text-base py-3.5 rounded-full shadow-lg hover:bg-[#2c3141] active:scale-95 transition-all duration-150 cursor-pointer ">Learn How To</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="bg-[#1d2731] text-white font-sans flex flex-col justify-end"> 
+        <footer class="w-full max-w-7xl mx-auto px-6 md:px-12 pt-16 pb-8 flex flex-col space-y-12">
+            <div class="flex flex-wrap justify-center items-center gap-x-8 gap-y-4 text-xs md:text-sm font-black tracking-widest text-[#fff4a3] uppercase text-center border-b border-gray-700/50 pb-8">
+                <div class="text-white text-xl font-black tracking-tighter pr-4 lowercase">w3<span class="text-xs uppercase tracking-normal">schools</span></div>
+                <a href="#" class="hover:text-white transition-colors">Plus</a>
+                <a href="#" class="hover:text-white transition-colors">Spaces</a>
+                <a href="#" class="hover:text-white transition-colors">Get Certified</a>
+                <a href="#" class="hover:text-white transition-colors">For Teachers</a>
+                <a href="#" class="hover:text-white transition-colors">Bootcamps</a>
+                <a href="#" class="hover:text-white transition-colors">Contact Us</a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-4 text-center">
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-white tracking-wide">Top Tutorials</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300 font-medium">
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">HTML Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">CSS Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">JavaScript Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">How To Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">SQL Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Python Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">W3.CSS Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Bootstrap Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">PHP Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Java Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">C++ Tutorial</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">jQuery Tutorial</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-white tracking-wide">Top References</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300 font-medium">
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">HTML Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">CSS Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">JavaScript Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">SQL Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Python Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">W3.CSS Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Bootstrap Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">PHP Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">HTML Colors</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Java Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">AngularJS Reference</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">jQuery Reference</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-white tracking-wide">Top Examples</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300 font-medium">
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">HTML Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">CSS Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">JavaScript Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">How To Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">SQL Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Python Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">W3.CSS Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Bootstrap Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">PHP Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Java Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">XML Examples</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">jQuery Examples</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h3 class="text-base font-bold text-white tracking-wide">Get Certified</h3>
+                    <ul class="space-y-1.5 text-xs text-gray-300 font-medium">
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">HTML Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">CSS Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">JavaScript Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Front End Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">SQL Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Python Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">PHP Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">jQuery Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">Java Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">C++ Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">C# Certificate</a></li>
+                        <li><a href="#" class="hover:text-[#04aa6d] transition-colors">XML Certificate</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="flex flex-col items-center justify-center space-y-4 pt-6 border-t border-gray-700/30 text-center">
+                <!-- FIXED: footer social links wrap -->
+                <div class="footer-social text-sm font-bold tracking-wider text-gray-200">
+                    <a href="#" class="hover:text-[#04aa6d]">▶ YouTube</a>
+                    <a href="#" class="hover:text-[#04aa6d]">💼 LinkedIn</a>
+                    <a href="#" class="hover:text-[#04aa6d]">💬 Discord</a>
+                    <a href="#" class="hover:text-[#04aa6d]">FORUM</a>
+                    <a href="#" class="hover:text-[#04aa6d]">ABOUT</a>
+                </div>
+                <p class="text-[11px] md:text-xs text-gray-400 max-w-3xl leading-relaxed font-normal px-4">
+                    W3Schools is optimized for learning and training. Examples might be simplified to improve reading and learning. Tutorials, references, and examples are constantly reviewed to avoid errors, but we cannot warrant full correctness of all content. While using
+                    W3Schools, you agree to have read and accepted our <a href="#" class="underline text-gray-300 hover:text-white">terms of use</a>, <a href="#" class="underline text-gray-300 hover:text-white">cookies</a> and <a href="#"
+                    class="underline text-gray-300 hover:text-white">privacy policy</a>.
+                </p>
+                <p class="text-[11px] md:text-xs text-gray-400 font-semibold pt-1">
+                    Copyright 1999-2026 by Refsnes Data. All Rights Reserved. <span class="text-gray-300">W3Schools is Powered by W3.CSS</span>.
+                </p>
+            </div>
+        </footer>
+    </div> 
+
+    <!-- Script -->
+    <script>
+        // ── Mobile menu toggle ──
+        document.getElementById('mobileMenuBtn').addEventListener('click', function () {
+            const menu = document.getElementById('mobileMenu');
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            menu.classList.toggle('flex', isHidden);
+        });
+
+        // ── Dynamic small cards grid ──
+        const topics = [
+            { title: "C", bg: "bg-[#f3b0c3]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "C#", bg: "bg-[#fff176]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "R", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "Kotlin", bg: "bg-[#b2dfdb]", text: "text-gray-950" },
+            { title: "Node.js", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "React", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "JSON", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Vue", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "MySQL", bg: "bg-[#b2dfdb]", text: "text-gray-950" },
+            { title: "XML", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "Sass", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "Icons", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "RWD", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "Graphics", bg: "bg-[#b2dfdb]", text: "text-gray-950" },
+            { title: "SVG", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "Canvas", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "Raspberry Pi", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Cyber Security", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "Colors", bg: "bg-[#e8f5e9]", text: "text-gray-950" },
+            { title: "Git", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "Matplotlib", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "NumPy", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Pandas", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "SciPy", bg: "bg-[#e8f5e9]", text: "text-gray-950" },
+            { title: "ASP", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "AngularJS", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "AppML", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Go", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "TypeScript", bg: "bg-[#e8f5e9]", text: "text-gray-950" },
+            { title: "Django", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "MongoDB", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "Statistics", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Data Science", bg: "bg-[#e0e0e0]", text: "text-gray-950" },
+            { title: "PostgreSQL", bg: "bg-[#e8f5e9]", text: "text-gray-950" },
+            { title: "HowTo", bg: "bg-[#80deea]", text: "text-gray-950" },
+            { title: "Rust", bg: "bg-[#f3b0c3]", text: "text-gray-950" },
+            { title: "Spaces", bg: "bg-[#fff176]", text: "text-gray-950" },
+            { title: "Typing Speed", bg: "bg-[#e8f5e9]", text: "text-gray-950" },
+            { title: "Excel", bg: "bg-[#80deea]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "DSA - Data Structures and Algorithms", bg: "bg-[#fff176]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Machine Learning", bg: "bg-[#f3b0c3]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Artificial Intelligence", bg: "bg-[#e0e0e0]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Introduction to Programming", bg: "bg-[#e8f5e9]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Bash", bg: "bg-[#80deea]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Swift", bg: "bg-[#fff176]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" },
+            { title: "Angular", bg: "bg-[#f3b0c3]", text: "text-gray-950", size: "col-span-1 sm:col-span-2" }
+        ];
+        const container = document.getElementById('grid-container');
+        topics.forEach(item => {
+            const card = document.createElement('div');
+            const spanClass = item.size ? item.size : "col-span-1";
+            card.className = `${spanClass} ${item.bg} ${item.text} font-bold text-center py-8 px-6 rounded-md shadow-md select-none hover:brightness-95 active:scale-98 cursor-pointer transition-all duration-150 flex items-center justify-center text-base md:text-lg tracking-wide`;
+            card.innerText = item.title;
+            container.appendChild(card);
+        });
+
+        // ── Slideshow JS ──
+        const slides = [
+            { src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?q=80&w=1000", caption: "Caption Text" },
+            { src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1000", caption: "Mountain View" },
+            { src: "https://images.unsplash.com/photo-1501854140801-50d01698950b?q=80&w=1000", caption: "Green Valley" }
+        ];
+        let currentSlide = 0;
+
+        function renderDots() {
+            const dotsContainer = document.getElementById('slide-dots');
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('span');
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-colors ${i === currentSlide ? 'bg-gray-600' : 'bg-gray-300 hover:bg-gray-400'}`;
+                dot.addEventListener('click', () => { currentSlide = i; updateSlide(); });
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateSlide() {
+            const img = document.getElementById('slide-img');
+            const counter = document.getElementById('slide-counter');
+            const caption = document.getElementById('slide-caption');
+            img.style.opacity = '0';
+            setTimeout(() => {
+                img.src = slides[currentSlide].src;
+                caption.textContent = slides[currentSlide].caption;
+                counter.textContent = `${currentSlide + 1} / ${slides.length}`;
+                img.style.opacity = '1';
+            }, 250);
+            renderDots();
+        }
+
+        function changeSlide(dir) {
+            currentSlide = (currentSlide + dir + slides.length) % slides.length;
+            updateSlide();
+        }
+
+        // Auto-advance slideshow every 4 seconds
+        setInterval(() => changeSlide(1), 4000);
+        renderDots();
+    </script>
+    
+</body>
+
+</html>
